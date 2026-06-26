@@ -1,0 +1,12 @@
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.text {
+  font-style: italic;
+  color: var(--ink-900);
+  font-weight: 400;
+}

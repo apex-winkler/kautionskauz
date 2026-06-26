@@ -1,0 +1,22 @@
+.section {
+  padding: 140px 0;
+  min-height: 80vh;
+  background: linear-gradient(165deg, var(--paper) 0%, var(--paper-2) 100%);
+}
+
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  display: inline-block;
+}

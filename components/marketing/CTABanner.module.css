@@ -1,0 +1,45 @@
+.banner {
+  background: linear-gradient(135deg, #0a1714 0%, #10221b 50%, #1d3329 100%);
+  border-radius: var(--radius-lg);
+  padding: 90px 60px;
+  text-align: center;
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 400px at 80% 0%, rgba(127, 199, 173, 0.20), transparent 60%),
+    radial-gradient(700px 400px at 0% 100%, rgba(127, 199, 173, 0.15), transparent 60%);
+}
+
+.banner h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  color: var(--paper);
+  position: relative;
+  z-index: 1;
+}
+
+.banner h2 em {
+  color: var(--emerald-300);
+}
+
+.banner p {
+  margin: 20px auto 30px;
+  color: var(--emerald-300);
+  max-width: 540px;
+  font-size: var(--text-lg);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .banner {
+    padding: 60px 30px;
+  }
+}

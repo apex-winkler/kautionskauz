@@ -1,0 +1,71 @@
+# netlify.toml
+# Build-Settings für KautionsKauz auf Netlify.
+# Next.js 16 wird vom offiziellen @netlify/plugin-nextjs unterstützt.
+#
+# Docs: https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Next.js-Plugin: konvertiert API-Routes zu Netlify-Functions, ISG/SSR zu Edge-Functions.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Security-Header (zusätzlich zu Next.js' eingebauten Headern).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+
+# API-Routen sollen nie gecacht werden.
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
+
+# Statische Assets: langes Browser-Caching.
+[[headers]]
+  for = "/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Optional: Preview-Deploys (für jeden Branch).
+[context.deploy-preview]
+  command = "npm run build"
+
+[context.production]
+  command = "npm run build"
+
+# Status-Code für die veralteten Short-URLs (Impressum etc.).
+[[redirects]]
+  from = "/impressum"
+  to = "/legal/impressum"
+  status = 308
+
+[[redirects]]
+  from = "/datenschutz"
+  to = "/legal/datenschutz"
+  status = 308
+
+[[redirects]]
+  from = "/agb"
+  to = "/legal/agb"
+  status = 308
+
+[[redirects]]
+  from = "/widerruf"
+  to = "/legal/widerruf"
+  status = 308

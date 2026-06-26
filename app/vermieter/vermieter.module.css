@@ -1,0 +1,133 @@
+.hero {
+  padding: 180px 0 80px;
+  background: linear-gradient(165deg, var(--paper) 0%, var(--paper-2) 100%);
+}
+
+.hero h1 {
+  font-size: var(--text-6xl);
+  margin-top: 20px;
+  max-width: 760px;
+  letter-spacing: -0.035em;
+}
+
+.hero p {
+  margin-top: 22px;
+  font-size: var(--text-xl);
+  color: var(--ink-700);
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+.trust {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.feature {
+  padding: 36px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  transition: transform 0.4s var(--ease-out), background 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  background: var(--paper);
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--emerald-100);
+  color: var(--emerald-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.feature:hover .icon {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.feature h3 {
+  font-size: var(--text-xl);
+  margin-bottom: 8px;
+}
+
+.feature p {
+  color: var(--ink-700);
+  font-size: 0.95rem;
+}
+
+.process {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 24px;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  gap: 22px;
+  padding: 28px;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  align-items: flex-start;
+}
+
+.steps li span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--emerald-700);
+  color: var(--paper);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.steps h3 {
+  font-size: var(--text-xl);
+  margin-bottom: 6px;
+}
+
+.steps p {
+  color: var(--ink-700);
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

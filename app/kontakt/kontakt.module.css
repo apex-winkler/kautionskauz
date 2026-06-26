@@ -1,0 +1,56 @@
+.section {
+  padding: 140px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.formCol {
+  max-width: 580px;
+  width: 100%;
+}
+
+.contactCol {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.box {
+  background: var(--paper-2);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+}
+
+.box h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: 18px;
+}
+
+.box p {
+  margin-top: 10px;
+  color: var(--ink-700);
+}
+
+.box a {
+  color: var(--emerald-700);
+  text-decoration: underline;
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

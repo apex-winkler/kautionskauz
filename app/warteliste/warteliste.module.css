@@ -1,0 +1,33 @@
+.section {
+  padding: 180px 0 100px;
+  background: linear-gradient(165deg, var(--paper) 0%, var(--paper-2) 100%);
+  min-height: 100vh;
+}
+
+.assurances {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.assuranceItem {
+  font-size: var(--text-base);
+  color: var(--ink-700);
+  margin: 0;
+}
+
+.note {
+  margin-top: 28px;
+  text-align: center;
+  font-size: var(--text-base);
+  color: var(--ink-700);
+}
+
+.note a {
+  color: var(--emerald-700);
+  font-weight: 600;
+  text-decoration: underline;
+}

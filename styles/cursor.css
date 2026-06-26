@@ -1,0 +1,67 @@
+/* ============================================================================
+   Awwwards Custom Cursor
+   ----------------------------------------------------------------------------
+   Wird zur Laufzeit via JS angehängt. Hidden auf <760px per media-query.
+   ============================================================================ */
+
+.cursor,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  will-change: transform;
+}
+
+.cursor {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--emerald-700);
+  mix-blend-mode: difference;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  transition:
+    width 0.25s var(--ease-out),
+    height 0.25s var(--ease-out),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald-700);
+  mix-blend-mode: difference;
+}
+
+.cursor.is-hover {
+  width: 62px;
+  height: 62px;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cursor.is-view {
+  width: 92px;
+  height: 92px;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+@media (max-width: 760px) {
+  .cursor,
+  .cursor-dot {
+    display: none;
+  }
+}

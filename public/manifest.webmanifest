@@ -1,0 +1,24 @@
+{
+  "name": "KautionsKauz",
+  "short_name": "KautionsKauz",
+  "description": "Digitale Mietkaution. Drei Wege. Eine Plattform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#0a1714",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/logos/logo-green.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

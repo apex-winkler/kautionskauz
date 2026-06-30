@@ -86,8 +86,8 @@ export function RegisterForm() {
       <label className={styles.accept}>
         <input type="checkbox" name="accept" />
         <span>
-          Ich akzeptiere die <Link href="/agb">AGB</Link> und die{' '}
-          <Link href="/datenschutz">Datenschutzerklärung</Link>.
+          Ich akzeptiere die <Link href="/legal/agb">AGB</Link> und die{' '}
+          <Link href="/legal/datenschutz">Datenschutzerklärung</Link>.
         </span>
       </label>
       {errors.accept && <p className={styles.error}>{errors.accept}</p>}

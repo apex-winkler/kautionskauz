@@ -1,8 +1,8 @@
 .hero {
-  padding: 180px 0 100px;
+  /* Padding kompakter, min-height weg — sonst 1180px Hero auf Desktop */
+  padding: 132px 0 72px;
   position: relative;
   overflow: hidden;
-  min-height: 100vh;
   display: flex;
   align-items: center;
 }
@@ -32,7 +32,7 @@
 .grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  gap: 80px;
+  gap: 64px;
   align-items: center;
 }
 
@@ -41,9 +41,11 @@
 }
 
 .headline {
-  font-size: var(--text-6xl);
+  /* Eigener clamp statt var(--text-6xl) — Desktop bleibt bei ~64px, nicht 103px */
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
   margin-top: 22px;
   letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 .headline em {
@@ -60,8 +62,8 @@
 }
 
 .lead {
-  margin-top: 26px;
-  font-size: var(--text-xl);
+  margin-top: 22px;
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
   color: var(--ink-700);
   max-width: 560px;
   line-height: 1.6;
@@ -70,14 +72,14 @@
 .cta {
   display: flex;
   gap: 14px;
-  margin-top: 40px;
+  margin-top: 32px;
   flex-wrap: wrap;
 }
 
 .trust {
   display: flex;
   gap: 10px;
-  margin-top: 50px;
+  margin-top: 36px;
   flex-wrap: wrap;
 }
 
@@ -115,6 +117,13 @@
   }
 }
 
+/* Reduced Motion: scrollHint-Pulse deaktivieren */
+@media (prefers-reduced-motion: reduce) {
+  .scrollHint .line {
+    animation: none;
+  }
+}
+
 .phoneCol {
   display: flex;
   justify-content: center;
@@ -124,6 +133,15 @@
 @media (max-width: 980px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 50px;
+    gap: 40px;
+  }
+  .hero {
+    padding: 110px 0 56px;
+  }
+  .scrollHint {
+    display: none;
+  }
+  .trust {
+    margin-top: 28px;
   }
 }

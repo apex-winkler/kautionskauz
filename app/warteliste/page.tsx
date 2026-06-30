@@ -19,6 +19,7 @@ export default function WartelistePage() {
     <section className={styles.section}>
       <div className="container-narrow">
         <SectionHeader
+          as="h1"
           eyebrow="Warteliste"
           title="Sichere dir deinen Platz"
           description="KautionsKauz startet in Kürze. Trag dich jetzt ein und erhalte als Erste:r Zugang."
@@ -33,8 +34,7 @@ export default function WartelistePage() {
         </div>
 
         <p className={styles.note}>
-          Du hast bereits einen Account?{' '}
-          <a href="/auth/login">Hier anmelden</a>.
+          Du hast bereits einen Account? <a href="/auth/login">Hier anmelden</a>.
         </p>
       </div>
     </section>

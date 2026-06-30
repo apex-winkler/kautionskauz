@@ -1,29 +1,58 @@
+// app/layout.tsx: jetzt mit JSON-LD Organization-Schema
+// Im <head> eingebunden, damit Suchmaschinen die Brand-Identität erkennen.
+
 import type { Metadata, Viewport } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
+import Script from 'next/script';
 import { brand } from '@/lib/design-tokens';
+import { detectServerLocale } from '@/lib/i18n/server';
+import { LocaleProvider } from '@/lib/i18n/LocaleProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CustomCursor } from '@/components/layout/CustomCursor';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-
-import '@/styles/globals.css';
-import '@/styles/animations.css';
-import '@/styles/cursor.css';
+import { CookieBanner } from '@/components/legal/CookieBanner';
 
 const fraunces = Fraunces({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-fraunces',
+  subsets: ['latin'],
   display: 'swap',
+  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
 });
 
 const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  subsets: ['latin'],
   display: 'swap',
+  variable: '--font-sans',
+  weight: ['400', '500', '600', '700'],
 });
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brand.legalName,
+  url: `https://${brand.domain}`,
+  logo: `https://${brand.domain}/logos/logo-green.png`,
+  description: brand.tagline,
+  email: brand.contactEmail,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: brand.address.street,
+    postalCode: brand.address.postal,
+    addressLocality: brand.address.city,
+    addressCountry: 'DE',
+  },
+  foundingDate: '2026',
+  founders: brand.founders.map((name) => ({ '@type': 'Person', name })),
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: brand.name,
+  url: `https://${brand.domain}`,
+  inLanguage: ['de-DE', 'en-US'],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -60,16 +89,32 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const initialLocale = await detectServerLocale();
   return (
-    <html lang="de" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang={initialLocale} className={`${fraunces.variable} ${inter.variable}`}>
       <body>
         <a href="#main" className="skip-link">Zum Inhalt springen</a>
-        <CustomCursor />
-        <ScrollReveal />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <Script
+          id="ld-json-org"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <Script
+          id="ld-json-website"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <LocaleProvider initialLocale={initialLocale}>
+          <CustomCursor />
+          <ScrollReveal />
+          <Navbar />
+          <main id="main">{children}</main>
+          <Footer />
+          <CookieBanner />
+        </LocaleProvider>
       </body>
     </html>
   );

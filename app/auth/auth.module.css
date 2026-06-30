@@ -1,5 +1,5 @@
 .section {
-  padding: 140px 0;
+  padding: 140px 0 80px;
   min-height: 80vh;
   background: linear-gradient(165deg, var(--paper) 0%, var(--paper-2) 100%);
 }
@@ -7,16 +7,45 @@
 .wrap {
   max-width: 480px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 40px;
+.head {
   text-align: center;
+  margin-bottom: 28px;
 }
 
-.logo img {
-  height: 36px;
-  width: auto;
-  display: inline-block;
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  color: var(--ink-700);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.switch a {
+  color: var(--emerald-700);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 100px 0 60px;
+  }
+  .title {
+    font-size: var(--text-4xl);
+  }
 }

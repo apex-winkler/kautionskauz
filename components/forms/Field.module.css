@@ -1,19 +1,94 @@
-.field textarea {
-  padding: 14px 16px;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-800);
+  letter-spacing: 0.005em;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 13px 16px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--paper);
-  font-size: var(--text-base);
+  font-size: 1rem;
   color: var(--ink-900);
   font-family: inherit;
-  resize: vertical;
-  min-height: 120px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  line-height: 1.4;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  cursor: none;
 }
 
-.field textarea:focus {
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-400);
+}
+
+.field input:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: var(--ink-500);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
   outline: none;
   border-color: var(--emerald-700);
   box-shadow: 0 0 0 3px rgba(127, 199, 173, 0.25);
   background: #fff;
+}
+
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--paper-2);
+}
+
+.errorState input,
+.errorState textarea,
+.errorState select {
+  border-color: #c1393b;
+}
+
+.errorState input:focus-visible,
+.errorState textarea:focus-visible,
+.errorState select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(193, 57, 59, 0.18);
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--ink-700);
+}
+
+.errorText {
+  font-size: 0.85rem;
+  color: #c1393b;
+  font-weight: 500;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  .field input,
+  .field textarea,
+  .field select {
+    cursor: auto;
+    min-height: 44px;
+  }
 }

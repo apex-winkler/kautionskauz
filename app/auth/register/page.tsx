@@ -5,8 +5,8 @@ import { buildMetadata } from '@/lib/seo';
 import styles from '../auth.module.css';
 
 export const metadata = buildMetadata({
-  title: 'Konto erstellen',
-  description: 'Erstelle dein kostenloses Konto bei KautionsKauz in unter 3 Minuten.',
+  title: 'Registrieren',
+  description: 'Erstelle dein KautionsKauz-Konto in 2 Minuten.',
   path: '/auth/register',
   noindex: true,
 });
@@ -14,13 +14,15 @@ export const metadata = buildMetadata({
 export default function RegisterPage() {
   return (
     <section className={styles.section}>
-      <div className="container-narrow">
-        <div className={styles.wrap}>
-          <Link href="/" className={styles.logo}>
-            <img src="/logos/logo-green.png" alt="KautionsKauz" />
-          </Link>
-          <RegisterForm />
-        </div>
+      <div className={styles.wrap}>
+        <header className={styles.head}>
+          <h1 className={styles.title}>Konto erstellen</h1>
+          <p className={styles.sub}>In 2 Minuten startklar. Keine Kreditkarte nötig.</p>
+        </header>
+        <RegisterForm />
+        <p className={styles.switch}>
+          Bereits Mitglied? <Link href="/auth/login">Hier anmelden</Link>
+        </p>
       </div>
     </section>
   );

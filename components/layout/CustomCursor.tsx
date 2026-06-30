@@ -3,95 +3,106 @@
 import { useEffect } from 'react';
 
 /**
- * CustomCursor – Awwwards-Pattern: eigener Cursor mit mix-blend-mode.
- * Liest `[data-cursor]`-Attribute und ändert Form/Text je nach Kontext.
- * - `hover`: Button/Pill/Link → größerer Blob
- * - `view`: Card/Section → Ring mit "View"-Text
- * - sonst: Default-Ring
- * Auf Touch-Devices komplett deaktiviert (CSS display:none).
+ * CustomCursor – Eigener Cursor mit Smooth-Follow.
+ * - `hover` (data-cursor="hover"): Button/Link → Dot wird größer
+ * - `view` (data-cursor="view"): Section/Card → Ring mit "View"-Text
+ * - `drag` (data-cursor="drag"): Drag-Handle
+ *
+ * Deaktiviert auf Touch-Devices, unter 760px Viewport und bei
+ * prefers-reduced-motion (für Nutzer mit Motion-Sensitivität).
  */
 export function CustomCursor() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(max-width: 760px)').matches) return;
 
-    const cursor = document.createElement('div');
-    cursor.className = 'cursor';
+    // 1) Touch / schmale Viewports: komplett überspringen
+    const mqSmall = window.matchMedia('(max-width: 760px)');
+    const mqTouch = window.matchMedia('(hover: none), (pointer: coarse)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mqSmall.matches || mqTouch.matches || mqReduced.matches) return;
+
     const dot = document.createElement('div');
     dot.className = 'cursor-dot';
-    document.body.appendChild(cursor);
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
     document.body.appendChild(dot);
+    document.body.appendChild(ring);
 
     let mx = window.innerWidth / 2;
     let my = window.innerHeight / 2;
     let cx = mx;
     let cy = my;
+    let rx = mx;
+    let ry = my;
 
-    const targets = document.querySelectorAll<HTMLElement>('[data-cursor]');
-    const enterHandlers = new Map<HTMLElement, () => void>();
-    const leaveHandlers = new Map<HTMLElement, () => void>();
-
-    const setMode = (mode: string | null) => {
-      cursor.classList.remove('is-hover', 'is-view', 'is-drag');
-      cursor.textContent = '';
-      if (mode === 'hover') cursor.classList.add('is-hover');
+    function setMode(mode: string | null) {
+      ring.classList.remove('is-hover', 'is-view', 'is-drag');
+      ring.textContent = '';
+      if (mode === 'hover') ring.classList.add('is-hover');
       else if (mode === 'view') {
-        cursor.classList.add('is-view');
-        cursor.textContent = 'View';
+        ring.classList.add('is-view');
+        ring.textContent = 'View';
       } else if (mode === 'drag') {
-        cursor.classList.add('is-drag');
+        ring.classList.add('is-drag');
       }
-    };
+    }
 
-    targets.forEach((el) => {
-      const enter = () => setMode(el.getAttribute('data-cursor'));
+    function bindElement(el: HTMLElement) {
+      const mode = el.getAttribute('data-cursor');
+      const enter = () => setMode(mode);
       const leave = () => setMode(null);
       el.addEventListener('mouseenter', enter);
       el.addEventListener('mouseleave', leave);
-      enterHandlers.set(el, enter);
-      leaveHandlers.set(el, leave);
-    });
+      return () => {
+        el.removeEventListener('mouseenter', enter);
+        el.removeEventListener('mouseleave', leave);
+      };
+    }
 
-    // FAQ-Summaries + Buttons zusätzlich (falls kein data-cursor vorhanden)
-    const extraSelectors = 'details summary, button';
-    document.querySelectorAll<HTMLElement>(extraSelectors).forEach((el) => {
-      if (enterHandlers.has(el)) return;
-      const enter = () => setMode('hover');
-      const leave = () => setMode(null);
-      el.addEventListener('mouseenter', enter);
-      el.addEventListener('mouseleave', leave);
-      enterHandlers.set(el, enter);
-      leaveHandlers.set(el, leave);
-    });
+    const cleanups: Array<() => void> = [];
+    document.querySelectorAll<HTMLElement>('[data-cursor]').forEach((el) => cleanups.push(bindElement(el)));
+    // Fallback: alle klickbaren Elemente als "hover" markieren
+    document
+      .querySelectorAll<HTMLElement>('a, button, details summary, input, textarea, select')
+      .forEach((el) => {
+        if (!el.hasAttribute('data-cursor')) cleanups.push(bindElement(el));
+      });
 
-    const onMouseMove = (e: MouseEvent) => {
+    function onMove(e: MouseEvent) {
       mx = e.clientX;
       my = e.clientY;
       dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
-    };
-    window.addEventListener('mousemove', onMouseMove);
+    }
+    window.addEventListener('mousemove', onMove);
 
     let rafId = 0;
-    const tick = () => {
-      cx += (mx - cx) * 0.18;
-      cy += (my - cy) * 0.18;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+    function tick() {
+      cx += (mx - cx) * 0.28;
+      cy += (my - cy) * 0.28;
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      // dot folgt schnell, ring folgt weich (mit Lag)
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
       rafId = requestAnimationFrame(tick);
-    };
+    }
     rafId = requestAnimationFrame(tick);
 
-    return () => {
+    // Wenn Reduced-Motion nachträglich aktiviert wird: cleanup
+    function onReducedChange() {
+      if (mqReduced.matches) cleanup();
+    }
+    mqReduced.addEventListener?.('change', onReducedChange);
+
+    function cleanup() {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('mousemove', onMouseMove);
-      enterHandlers.forEach((h, el) => {
-        el.removeEventListener('mouseenter', h);
-      });
-      leaveHandlers.forEach((h, el) => {
-        el.removeEventListener('mouseleave', h);
-      });
-      cursor.remove();
+      window.removeEventListener('mousemove', onMove);
+      mqReduced.removeEventListener?.('change', onReducedChange);
+      cleanups.forEach((fn) => fn());
       dot.remove();
-    };
+      ring.remove();
+    }
+
+    return cleanup;
   }, []);
 
   return null;

@@ -1,5 +1,8 @@
+'use client';
+
 import { Pill } from '@/components/ui/Pill';
 import { Button } from '@/components/ui/Button';
+import { useLocale } from '@/lib/i18n/LocaleProvider';
 import { PhoneMockup } from './PhoneMockup';
 import styles from './Hero.module.css';
 
@@ -8,26 +11,24 @@ import styles from './Hero.module.css';
  * Editorial-Typografie mit Stroke-Text, Italic-Akzenten und Glassmorphism-Trust-Pills.
  */
 export function Hero() {
+  const { t } = useLocale();
   return (
     <header className={styles.hero}>
       <div className={`container ${styles.grid}`}>
         <div className={`reveal ${styles.text}`}>
-          <span className="eyebrow">Mietkaution, neu gedacht</span>
+          <span className="eyebrow">{t('hero.eyebrow')}</span>
           <h1 className={styles.headline}>
-            Deine Mietkaution.
+            {t('hero.title_a')}
             <br />
-            <em>Drei Wege.</em> <span className={styles.stroke}>Eine Plattform.</span>
+            <em>{t('hero.title_b')}</em> <span className={styles.stroke}>{t('hero.title_c')}</span>
           </h1>
-          <p className={styles.lead}>
-            Investiere deine Mietkaution in nachhaltige ETFs oder nutze klassische Lösungen. Digital,
-            fair und transparent – für Mieter und Vermieter.
-          </p>
+          <p className={styles.lead}>{t('hero.description')}</p>
           <div className={styles.cta}>
             <Button variant="primary" href="/auth/register">
-              Jetzt kostenlos starten
+              {t('hero.cta_primary')}
             </Button>
             <Button variant="ghost" href="#how-it-works">
-              Mehr erfahren
+              {t('hero.cta_secondary')}
             </Button>
           </div>
           <div className={styles.trust}>

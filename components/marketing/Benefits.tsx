@@ -1,4 +1,7 @@
+'use client';
+
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { useLocale } from '@/lib/i18n/LocaleProvider';
 import styles from './Benefits.module.css';
 
 const ICONS = {
@@ -47,48 +50,62 @@ const ICONS = {
   ),
 };
 
-const MIETER_BENEFITS = [
-  { icon: ICONS.growth, title: 'Wertsteigerung statt Wertverlust', desc: 'Volle Rendite aus dem ETF-Depot verbleibt beim Mieter.' },
-  { icon: ICONS.flex, title: 'Maximale Flexibilität', desc: 'Freie Wahl der Kautionslösung; Wechsel während der Mietdauer möglich.' },
-  { icon: ICONS.eye, title: 'Transparenz & Kontrolle', desc: 'Einblick in die Performance; Weiterführung des Depots nach Auszug möglich.' },
+const MIETER_DE = [
+  { icon: 'growth', title: 'Wertsteigerung statt Wertverlust', desc: 'Volle Rendite aus dem ETF-Depot verbleibt beim Mieter.' },
+  { icon: 'flex', title: 'Maximale Flexibilität', desc: 'Freie Wahl der Kautionslösung; Wechsel während der Mietdauer möglich.' },
+  { icon: 'eye', title: 'Transparenz & Kontrolle', desc: 'Einblick in die Performance; Weiterführung des Depots nach Auszug möglich.' },
+];
+const VERMIETER_DE = [
+  { icon: 'shield', title: 'Volle Sicherheit', desc: 'Kautionsversicherung auf erstes Anfordern durch Versicherer.' },
+  { icon: 'eur', title: 'Kostenfreiheit & Effizienz', desc: 'Kostenloses Tool, das den gesamten Kautionsprozess digital abbildet.' },
+  { icon: 'code', title: 'Nahtlose Integration', desc: 'Bestehende Mietverhältnisse können importiert und zentral verwaltet werden.' },
+  { icon: 'clock', title: 'Positiver Anreiz', desc: 'Renditechance motiviert Mieter zu sorgfältigem Umgang der Mietsache.' },
 ];
 
-const VERMIETER_BENEFITS = [
-  { icon: ICONS.shield, title: 'Volle Sicherheit', desc: 'Kautionsversicherung auf erstes Anfordern durch Versicherer.' },
-  { icon: ICONS.eur, title: 'Kostenfreiheit & Effizienz', desc: 'Kostenloses Tool, das den gesamten Kautionsprozess digital abbildet.' },
-  { icon: ICONS.code, title: 'Nahtlose Integration', desc: 'Bestehende Mietverhältnisse können importiert und zentral verwaltet werden.' },
-  { icon: ICONS.clock, title: 'Positiver Anreiz', desc: 'Renditechance motiviert Mieter zu sorgfältigem Umgang der Mietsache.' },
+const MIETER_EN = [
+  { icon: 'growth', title: 'Growth instead of value loss', desc: 'Full yield from the ETF depot stays with the tenant.' },
+  { icon: 'flex', title: 'Maximum flexibility', desc: 'Free choice of deposit solution; switching during the tenancy is possible.' },
+  { icon: 'eye', title: 'Transparency & control', desc: 'Performance insight; continue the depot after moving out.' },
+];
+const VERMIETER_EN = [
+  { icon: 'shield', title: 'Full security', desc: 'Deposit insurance on first demand by the insurer.' },
+  { icon: 'eur', title: 'Cost-free & efficient', desc: 'Free tool that digitises the entire deposit process.' },
+  { icon: 'code', title: 'Seamless integration', desc: 'Existing tenancy relationships can be imported and managed centrally.' },
+  { icon: 'clock', title: 'Positive incentive', desc: 'Yield opportunity motivates tenants to treat the property with care.' },
 ];
 
 export function Benefits() {
+  const { locale } = useLocale();
+  const mieter = locale === 'en' ? MIETER_EN : MIETER_DE;
+  const vermieter = locale === 'en' ? VERMIETER_EN : VERMIETER_DE;
+  const eyebrow = locale === 'en' ? 'Benefits' : 'Vorteile';
+  const title = locale === 'en' ? 'A win for everyone' : 'Für alle ein Gewinn';
+  const t1 = locale === 'en' ? 'For tenants' : 'Vorteile für Mieter';
+  const t2 = locale === 'en' ? 'For landlords' : 'Vorteile für Vermieter';
+
+  const renderList = (items: typeof MIETER_DE) =>
+    items.map((b) => (
+      <div key={b.title} className={styles.item} data-cursor="hover">
+        <div className={styles.icon}>{ICONS[b.icon as keyof typeof ICONS]}</div>
+        <div>
+          <h4>{b.title}</h4>
+          <p>{b.desc}</p>
+        </div>
+      </div>
+    ));
+
   return (
     <section className={styles.section} id="vorteile">
       <div className="container">
-        <SectionHeader eyebrow="Vorteile" title="Für alle ein Gewinn" align="center" />
+        <SectionHeader eyebrow={eyebrow} title={title} align="center" />
         <div className={styles.grid}>
           <div className={`reveal ${styles.col}`}>
-            <h3>Vorteile für Mieter</h3>
-            {MIETER_BENEFITS.map((b) => (
-              <div key={b.title} className={styles.item} data-cursor="hover">
-                <div className={styles.icon}>{b.icon}</div>
-                <div>
-                  <h4>{b.title}</h4>
-                  <p>{b.desc}</p>
-                </div>
-              </div>
-            ))}
+            <h3>{t1}</h3>
+            {renderList(mieter)}
           </div>
           <div className={`reveal delay-1 ${styles.col}`}>
-            <h3>Vorteile für Vermieter</h3>
-            {VERMIETER_BENEFITS.map((b) => (
-              <div key={b.title} className={styles.item} data-cursor="hover">
-                <div className={styles.icon}>{b.icon}</div>
-                <div>
-                  <h4>{b.title}</h4>
-                  <p>{b.desc}</p>
-                </div>
-              </div>
-            ))}
+            <h3>{t2}</h3>
+            {renderList(vermieter)}
           </div>
         </div>
       </div>

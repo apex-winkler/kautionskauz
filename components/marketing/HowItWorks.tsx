@@ -1,7 +1,12 @@
+'use client';
+
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { useLocale } from '@/lib/i18n/LocaleProvider';
 import styles from './HowItWorks.module.css';
 
-const STEPS = [
+type Step = { num: string; title: string; desc: string };
+
+const STEPS_DE: Step[] = [
   {
     num: '01',
     title: 'Registrieren',
@@ -19,22 +24,46 @@ const STEPS = [
   },
 ];
 
-/**
- * HowItWorks – drei Schritte als Editorial-Number-Layout.
- */
+const STEPS_EN: Step[] = [
+  {
+    num: '01',
+    title: 'Sign up',
+    desc: 'Quick registration in under 3 minutes. Choose whether you are a tenant or landlord.',
+  },
+  {
+    num: '02',
+    title: 'Choose deposit',
+    desc: 'Classic account, flexible rental guarantee, or innovative ETF depot – you decide.',
+  },
+  {
+    num: '03',
+    title: 'Go digital',
+    desc: 'KYC, signature and activation – everything online. Deposit active in less than 24 hours.',
+  },
+];
+
 export function HowItWorks() {
+  const { t, locale } = useLocale();
+  const steps = locale === 'en' ? STEPS_EN : STEPS_DE;
   return (
     <section id="how-it-works" className={styles.section}>
       <div className="container">
         <SectionHeader
-          eyebrow="So einfach geht's"
-          title="In 3 Schritten zur digitalen Kaution"
-          description="Von der Registrierung bis zur aktiven Kaution – komplett digital und in weniger als 24 Stunden."
+          eyebrow={t('how.eyebrow')}
+          title={t('how.title')}
+          description={
+            locale === 'en'
+              ? 'From registration to an active deposit – fully digital in less than 24 hours.'
+              : 'Von der Registrierung bis zur aktiven Kaution – komplett digital und in weniger als 24 Stunden.'
+          }
           align="center"
         />
         <div className={styles.steps}>
-          {STEPS.map((step, idx) => (
-            <div key={step.num} className={`reveal ${idx === 1 ? 'delay-1' : idx === 2 ? 'delay-2' : ''} ${styles.step}`}>
+          {steps.map((step, idx) => (
+            <div
+              key={step.num}
+              className={`reveal ${idx === 1 ? 'delay-1' : idx === 2 ? 'delay-2' : ''} ${styles.step}`}
+            >
               <span className={styles.num}>{step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>

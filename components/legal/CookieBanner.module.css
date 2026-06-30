@@ -1,0 +1,182 @@
+.banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+  z-index: var(--z-modal, 1000);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: cookieSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* liesst: solange Banner offen, soll der Footer Platz halten */
+}
+
+@keyframes cookieSlideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    padding: 28px 32px;
+  }
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-lg);
+  margin: 0 0 6px;
+  color: var(--ink-900);
+}
+
+.desc {
+  margin: 0;
+  color: var(--ink-700);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.desc a {
+  color: var(--emerald-700);
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink-900);
+}
+
+.btnGhost:hover {
+  background: var(--paper-2);
+  border-color: var(--ink-700);
+}
+
+.btnPrimary {
+  background: var(--emerald-700);
+  color: var(--paper);
+}
+
+.btnPrimary:hover {
+  background: var(--emerald-800);
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: none;
+}
+
+.option span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.option small {
+  color: var(--ink-700);
+  font-size: 0.82rem;
+}
+
+.option input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--emerald-700);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .inner {
+    padding: 18px;
+  }
+}
+
+
+/* Globaler Abstand, wenn das Cookie-Banner sichtbar ist.
+   Wird per JS-Toggle auf <body> gesetzt (siehe CookieBanner.tsx). */
+:global(body.cookie-open) main,
+:global(body.cookie-open) footer,
+:global(body.cookie-open) [class*="footer"] {
+  padding-bottom: 200px !important;
+}
+
+@media (max-width: 880px) {
+  :global(body.cookie-open) main,
+  :global(body.cookie-open) footer {
+    padding-bottom: 280px !important;
+  }
+}

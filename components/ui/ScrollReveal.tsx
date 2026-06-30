@@ -28,13 +28,13 @@ export function ScrollReveal() {
           el.classList.add('is-visible');
           observer.unobserve(el);
 
-          // Number-Ticker (nur für numerische Ziele; <24 o. ä. wird übersprungen)
+          // Number-Ticker für `.stat[data-count]` (numerisch).
           if (el.classList.contains('stat')) {
             const ticker = el.querySelector<HTMLElement>('.ticker');
             if (!ticker) continue;
-            const text = ticker.textContent?.trim() ?? '';
-            if (text.startsWith('<')) continue; // Pre-formatted, skip animation
-            const target = Number(el.getAttribute('data-count'));
+            const raw = el.getAttribute('data-count');
+            if (!raw) continue; // pre-formatted, skip animation
+            const target = Number(raw);
             if (!Number.isFinite(target) || target <= 0) continue;
 
             const duration = 1200;

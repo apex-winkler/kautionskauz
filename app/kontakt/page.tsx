@@ -1,3 +1,4 @@
+// app/kontakt/page.tsx
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { buildMetadata } from '@/lib/seo';
@@ -16,6 +17,7 @@ export default function KontaktPage() {
     <section className={styles.section} id="kontakt">
       <div className="container">
         <SectionHeader
+          as="h1"
           eyebrow="Kontakt"
           title="Sprechen Sie mit uns"
           description="Demo, Partnerschaft oder einfach Fragen – wir freuen uns, von Ihnen zu hören."
@@ -27,7 +29,7 @@ export default function KontaktPage() {
           </div>
           <div className={`reveal delay-1 ${styles.contactCol}`}>
             <div className={styles.box}>
-              <h3>Direkter Draht</h3>
+              <h2>Direkter Draht</h2>
               <p>
                 <strong>E-Mail:</strong>{' '}
                 <a href={`mailto:${brand.contactEmail}`}>{brand.contactEmail}</a>

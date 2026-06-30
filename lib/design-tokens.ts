@@ -44,7 +44,19 @@ export const brand = {
   domain: 'kautionskauz.com',
   tagline: 'Deine Mietkaution. Digital, fair & transparent.',
   legalName: 'KautionsKauz GmbH',
-  city: 'Berlin',
+  city: 'München',
   contactEmail: 'kontakt@kautionskauz.com',
-  social: {} as Record<string, string>,
+  address: {
+    street: 'Georg-Brauchle-Ring 50',
+    postal: '80992',
+    city: 'München',
+    country: 'DE',
+  },
+  founders: [
+    'Florian von Grundherr',
+    'Bernhard Bauer',
+  ],
+  social: {
+    linkedin: 'https://www.linkedin.com/company/kautionskauz',
+  } as Record<string, string>,
 } as const;
